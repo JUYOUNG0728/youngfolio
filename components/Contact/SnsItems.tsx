@@ -13,8 +13,8 @@ export default function SnsItems() {
       href: "https://github.com/JUYOUNG0728",
     },
     {
-      label: "Behance",
-      href: "https://www.behance.net/6d39cccf",
+      label: "Kakao",
+      href: "https://open.kakao.com/o/sv2S5j1i",
     },
     {
       label: "Mail",
@@ -29,21 +29,21 @@ export default function SnsItems() {
   return (
     <div className="flex gap-[10vw] md:gap-8 xl:gap-10">
       <Image
-        src="/images/icon-behance.png"
-        alt="Behance"
-        width={snsItemSize}
-        height={snsItemSize}
-        className="cursor-pointer"
-        onClick={() => handleSnsNavigate(snsItems[1].href)}
-        priority
-      />
-      <Image
         src="/images/icon-github.png"
         alt="GitHub"
         width={snsItemSize}
         height={snsItemSize}
         className="cursor-pointer"
         onClick={() => handleSnsNavigate(snsItems[0].href)}
+        priority
+      />
+      <Image
+        src="/images/icon-kakao.png"
+        alt="Behance"
+        width={snsItemSize}
+        height={snsItemSize}
+        className="cursor-pointer"
+        onClick={() => handleSnsNavigate(snsItems[1].href)}
         priority
       />
       <Image
