@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import type { ReactNode } from "react";
+import Button from "@/components/Common/Button";
 
 const experience = [
   {
@@ -23,6 +26,8 @@ const certificate = [
   "GTQ그래픽기술자격 1급",
   "컴퓨터그래픽스운용기능사",
   "Google Analytics Certification (GA4)",
+  "Generative AI Fundamentals",
+  "AI Agents : Framework & Foundations",
   "코드잇 스프린트 프론트엔드 11기 수료",
 ];
 
@@ -143,16 +148,31 @@ export default function IntroduceSection() {
       </div>
 
       <div className="mt-8 border-b border-white/15 md:mt-12">
-        <ProfileRow label="EXPERIENCE">
-          <ul className="body4 flex flex-col gap-2 text-gray-20">
-            {experience.map((item) => (
-              <li key={item.company}>
-                <span className="text-gray-10">{item.company}</span>{" "}
-                <span>{item.role}</span>
-              </li>
-            ))}
-          </ul>
-        </ProfileRow>
+        <div className="flex justify-between items-center border-t border-white/15">
+          <ProfileRow label="EXPERIENCE">
+            <ul className="body4 flex flex-col gap-2 text-gray-20">
+              {experience.map((item) => (
+                <li key={item.company}>
+                  <span className="text-gray-10">{item.company}</span>{" "}
+                  <span>{item.role}</span>
+                </li>
+              ))}
+            </ul>
+          </ProfileRow>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="hover:!text-black hover:!bg-white"
+            onClick={() =>
+              window.open(
+                "https://drive.google.com/file/d/1qREL_RDp_a5r51PTjLpa_N-MQa4mdnzV/view?usp=drive_link",
+                "_blank",
+              )
+            }
+          >
+            이력서 및 경력기술서
+          </Button>
+        </div>
         <ProfileRow label="EDUCATION">
           <ul className="body4 flex flex-col gap-3 text-gray-20">
             {education.map((item) => (
