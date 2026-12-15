@@ -41,7 +41,7 @@ export const Styles: Story = {
         {borders.map(([border, usage]) => (
           <figure key={usage} style={{ width: 220 }}>
             <div style={{ height: 88, border, borderRadius: "var(--radius-xl)" }} />
-            <figcaption className="body6 text-gray-30" style={{ marginTop: 10 }}>
+            <figcaption className="caption2 text-muted" style={{ marginTop: 10 }}>
               {usage}
             </figcaption>
           </figure>

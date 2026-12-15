@@ -20,12 +20,12 @@ export default function ProjectItem({ project }: ProjectItemProps) {
           src={project.imageSrc}
           alt={`${project.title} 썸네일`}
           fill
-          className="object-cover border border-gray-50 rounded-xl"
+          className="object-cover border border-faint rounded-xl"
         />
       </div>
       <div className="flex flex-col gap-3 lg:gap-4">
-        <h2 className="h6 !font-medium">{project.title}</h2>
-        <p className="text-sm">{project.description}</p>
+        <h2 className="h6">{project.title}</h2>
+        <p className="body3">{project.description}</p>
       </div>
     </div>
   );

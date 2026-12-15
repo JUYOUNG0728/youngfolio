@@ -62,9 +62,9 @@ export default function Header() {
       const panel = document.getElementById(menuId);
       if (!panel) return;
 
-      const items = [
-        ...panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
-      ];
+      const items = Array.from(
+        panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      );
       if (!items.length) return;
 
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {

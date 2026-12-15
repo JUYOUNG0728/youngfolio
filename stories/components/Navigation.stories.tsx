@@ -79,9 +79,9 @@ export const SiteHeader: Story = {
   name: "Header",
   parameters: framed,
   render: () => (
-    <div className="relative bg-black" style={{ minHeight: 640 }}>
+    <div className="relative bg-background" style={{ minHeight: 640 }}>
       <Header />
-      <p className="body4" style={{ padding: "160px 24px 24px" }}>
+      <p className="body3" style={{ padding: "160px 24px 24px" }}>
         오른쪽 버튼으로 메뉴를 엽니다. 로고는 홈으로 이동합니다.
       </p>
     </div>
@@ -97,7 +97,7 @@ export const MenuOverlay: Story = {
 function UserListDemo() {
   const [activeUid, setActiveUid] = useState("guest-01");
   return (
-    <div className="flex bg-black" style={{ height: 560 }}>
+    <div className="flex bg-background" style={{ height: 560 }}>
       <UserListPanel
         uids={["guest-01", "guest-02", "guest-03"]}
         activeUid={activeUid}

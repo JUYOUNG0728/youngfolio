@@ -20,7 +20,7 @@ const meta = {
         component: `
 입력은 두 컴포넌트와 한 개의 인라인 필드입니다. Textarea, Select, Checkbox, Radio, Switch는 없습니다.
 
-검색과 채팅 입력은 같은 규칙입니다. gray-10 면, pill, 검정 글자, placeholder gray-50, body4, focus outline 없음. 높이는 py-3, xl에서 py-4. 왼쪽 패딩은 24 / 32 / 40px.
+검색과 채팅 입력은 같은 규칙입니다. gray-10 면, pill, 검정 글자, placeholder gray-50, body3, focus outline 없음. 높이는 py-3, xl에서 py-4. 왼쪽 패딩은 24 / 32 / 40px.
 
 에러 스타일은 없습니다. 이미지가 아닌 파일을 올리면 \`window.alert\`가 뜹니다. 관리자 비밀번호 오류도 alert입니다.
 
@@ -71,13 +71,13 @@ function ChatInputDemo() {
         }}
       />
       {log.length > 0 ? (
-        <ul className="body6 text-gray-20" style={{ display: "grid", gap: 8 }}>
+        <ul className="caption2 text-soft" style={{ display: "grid", gap: 8 }}>
           {log.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
       ) : (
-        <p className="body6 text-gray-30">
+        <p className="caption2 text-muted">
           비어 있으면 전송이 막힙니다. 글을 입력하고 Enter 또는 전송을 눌러 보세요.
         </p>
       )}
@@ -98,11 +98,11 @@ export const AdminPassword: Story = {
         관리자 로그인만 다른 입력입니다. pill이 아니고, 검정 면, gray-40 1px 선,
         radius 4px, 패딩 16px입니다. 공통 Input으로 빼지 않았습니다.
       </GuideText>
-      <div className="flex flex-col gap-5 bg-white/10 p-10 rounded-2xl">
+      <div className="flex flex-col gap-5 bg-secondary/10 p-10 rounded-2xl">
         <h1 className="h6">관리자 로그인</h1>
         <input
           type="password"
-          className="p-4 rounded bg-black text-white border border-gray-40"
+          className="p-4 rounded bg-background text-foreground border border-subtle"
           placeholder="비밀번호 입력"
           aria-label="비밀번호"
         />

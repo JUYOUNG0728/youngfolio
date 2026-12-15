@@ -16,7 +16,7 @@ export default function Feed({ hobby }: FeedProps) {
         {hobby.links.map((link) => (
           <div
             key={link}
-            className="relative w-full overflow-hidden bg-black aspect-[4/4] rounded-3xl"
+            className="relative w-full overflow-hidden bg-background aspect-[4/4] rounded-3xl"
           >
             {hobby.video && link.includes("youtube.com") ? (
               <iframe

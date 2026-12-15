@@ -19,7 +19,7 @@ export default function MarqueeTextSection() {
 
   const marqueeTextStyle = "flex shrink-0 gap-12 whitespace-nowrap";
   const lineStyle =
-    "flex items-center gap-12 overflow-hidden text-[1.35rem] font-medium leading-none tracking-[-0.03em] md:text-[1.85rem] lg:text-[2.5rem] xl:text-[3rem]";
+    "h4 flex items-center gap-10 overflow-hidden !leading-none md:gap-12";
 
   useEffect(() => {
     if (!marquee1Ref.current) return;
@@ -59,9 +59,9 @@ export default function MarqueeTextSection() {
   }, [screenWidth]);
 
   return (
-    <div className="border-y border-white/15">
+    <div className="border-y border-foreground/15">
       <div
-        className={`bg-black py-5 text-white md:py-6 ${lineStyle}`}
+        className={`bg-background py-5 text-foreground md:py-6 ${lineStyle}`}
         ref={marquee1Ref}
       >
         <ul className={`marquee ${marqueeTextStyle}`}>
@@ -76,7 +76,7 @@ export default function MarqueeTextSection() {
         </ul>
       </div>
       <div
-        className={`bg-white py-5 text-black md:py-6 ${lineStyle}`}
+        className={`bg-secondary py-5 text-primary md:py-6 ${lineStyle}`}
         ref={marquee2Ref}
       >
         <ul className={`marquee ${marqueeTextStyle}`}>

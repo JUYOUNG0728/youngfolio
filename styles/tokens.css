@@ -1,9 +1,10 @@
 /*
   YOUNGFOLIO design tokens.
 
-  Values are extracted from the current site. Semantic names point at those
-  values; they do not introduce a new palette. Components still consume the
-  original variables and Tailwind classes, so this file does not restyle pages.
+  This file is the source of truth. Tailwind theme keys and the type classes
+  in styles/globals.css read these variables, so Storybook and the site share
+  one scale. Raw palette values stay; semantic names describe how to use them.
+  The site is a dark brand theme. Light sections use surface / inverse text.
 */
 
 :root {
@@ -25,27 +26,60 @@
 
   --green-10: #c6ff00;
   --green-20: #0c6800;
+  --red: #e5484d;
+
+  /* Channels for Tailwind alpha modifiers (text-primary/20, bg-secondary/10). */
+  --black-rgb: 16 16 16;
+  --white-rgb: 255 255 255;
+  --gray-10-rgb: 240 240 240;
+  --gray-20-rgb: 221 221 221;
+  --gray-30-rgb: 170 170 170;
+  --gray-40-rgb: 119 119 119;
+  --gray-50-rgb: 85 85 85;
+  --cool-gray-rgb: 106 111 120;
+  --blue-10-rgb: 30 64 255;
+  --blue-20-rgb: 0 43 199;
+  --blue-30-rgb: 3 34 145;
+  --green-10-rgb: 198 255 0;
+  --green-20-rgb: 12 104 0;
+  --red-rgb: 229 72 77;
+  --surface-dark-rgb: 26 26 26;
 
   /* Semantic colors. Primary is black, matching Button variant="primary". */
-  --color-background: var(--black);
-  --color-foreground: var(--white);
   --color-primary: var(--black);
   --color-on-primary: var(--white);
+  --color-primary-hover: var(--white);
   --color-secondary: var(--white);
   --color-on-secondary: var(--black);
+  --color-secondary-hover: var(--black);
+  --color-background: var(--black);
+  --color-foreground: var(--white);
   --color-surface: var(--gray-10);
-  --color-muted: var(--gray-30);
-  --color-subtle: var(--gray-40);
-  --color-faint: var(--gray-50);
+  --color-surface-dark: #1a1a1a;
+  --color-text: var(--white);
+  --color-text-soft: var(--gray-10);
+  --color-text-secondary: var(--gray-20);
+  --color-text-muted: var(--gray-30);
+  --color-text-subtle: var(--gray-40);
+  --color-text-disabled: var(--gray-50);
+  --color-text-inverse: var(--black);
   --color-border: var(--gray-40);
   --color-border-strong: var(--gray-50);
+  --color-accent: var(--blue-10);
+  --color-accent-hover: var(--blue-20);
+  --color-accent-pressed: var(--blue-30);
+  --color-success: var(--green-20);
+  --color-warning: var(--green-10);
+  --color-error: var(--red);
+  --color-info: var(--blue-10);
+  --color-chat: var(--cool-gray);
+  --color-focus: var(--white);
+  --color-hero: #000000;
+  --color-ghost: #242424;
+  --color-dim: #888888;
 
-  /* Defined in the palette, not applied by any current component. */
-  --color-accent-blue: var(--blue-10);
-  --color-accent-blue-pressed: var(--blue-20);
-  --color-accent-blue-deep: var(--blue-30);
-  --color-accent-lime: var(--green-10);
-  --color-accent-green: var(--green-20);
+  --opacity-disabled: 0.45;
+  --opacity-muted: 0.6;
 
   /* Overlays used as Tailwind alpha utilities. */
   --overlay-white-10: rgb(255 255 255 / 0.1);
@@ -73,10 +107,79 @@
   --line-height-body: 1.7;
 
   /*
-    The responsive type scale (h1–h7, body1–body6) lives in styles/globals.css.
-    Those classes are desktop-first (max-width). Tailwind breakpoints below are
-    mobile-first (min-width). Do not treat them as the same step.
+    Type scale. Fluid from a mobile floor to a desktop cap.
+    Classes: h1–h6, body1–body3, caption1–caption2, label1–label2.
   */
+  --h1-size: clamp(4rem, 6.5vw + 0.75rem, 9rem);
+  --h1-weight: 400;
+  --h1-leading: 0.92;
+  --h1-tracking: -0.045em;
+
+  --h2-size: clamp(2.5rem, 3.3vw + 0.7rem, 5rem);
+  --h2-weight: 500;
+  --h2-leading: 1.12;
+  --h2-tracking: -0.035em;
+
+  --h3-size: clamp(2rem, 2.6vw + 0.65rem, 3.75rem);
+  --h3-weight: 600;
+  --h3-leading: 1.16;
+  --h3-tracking: -0.03em;
+
+  --h4-size: clamp(1.25rem, 1.15vw + 0.7rem, 2.25rem);
+  --h4-weight: 600;
+  --h4-leading: 1.2;
+  --h4-tracking: -0.03em;
+
+  --h5-size: clamp(1.125rem, 0.55vw + 0.85rem, 1.75rem);
+  --h5-weight: 600;
+  --h5-leading: 1.25;
+  --h5-tracking: -0.025em;
+
+  --h6-size: clamp(1rem, 0.35vw + 0.85rem, 1.375rem);
+  --h6-weight: 500;
+  --h6-leading: 1.3;
+  --h6-tracking: -0.02em;
+
+  --body-1-size: clamp(1rem, 0.2vw + 0.9rem, 1.25rem);
+  --body-1-weight: 400;
+  --body-1-leading: 1.7;
+  --body-1-tracking: -0.02em;
+
+  --body-2-size: clamp(1rem, 0.12vw + 0.92rem, 1.125rem);
+  --body-2-weight: 400;
+  --body-2-leading: 1.65;
+  --body-2-tracking: -0.02em;
+
+  --body-3-size: clamp(0.875rem, 0.1vw + 0.78rem, 1rem);
+  --body-3-weight: 400;
+  --body-3-leading: 1.6;
+  --body-3-tracking: -0.015em;
+
+  --caption-1-size: clamp(0.875rem, 0.1vw + 0.78rem, 1rem);
+  --caption-1-weight: 400;
+  --caption-1-leading: 1.5;
+  --caption-1-tracking: -0.01em;
+
+  --caption-2-size: clamp(0.75rem, 0.04vw + 0.7rem, 0.8125rem);
+  --caption-2-weight: 400;
+  --caption-2-leading: 1.45;
+  --caption-2-tracking: -0.01em;
+
+  --label-1-size: clamp(0.75rem, 0.12vw + 0.68rem, 0.875rem);
+  --label-1-weight: 500;
+  --label-1-leading: 1.4;
+  --label-1-tracking: 0.18em;
+
+  --label-2-size: clamp(0.6875rem, 0.08vw + 0.64rem, 0.75rem);
+  --label-2-weight: 600;
+  --label-2-leading: 1;
+  --label-2-tracking: 0.14em;
+
+  --button-xl-size: var(--body-1-size);
+  --button-lg-size: var(--body-2-size);
+  --button-md-size: var(--body-3-size);
+  --button-sm-size: var(--caption-1-size);
+  --button-tracking: -0.02em;
 
   /* Spacing */
   --space-1: 4px;

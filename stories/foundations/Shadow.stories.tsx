@@ -30,7 +30,7 @@ export const Elevation: Story = {
       <Cluster>
         <figure>
           <div
-            className="bg-gray-10"
+            className="bg-surface"
             style={{
               width: 180,
               height: 120,
@@ -38,13 +38,13 @@ export const Elevation: Story = {
               boxShadow: "var(--shadow-1)",
             }}
           />
-          <figcaption className="body6 text-gray-30" style={{ marginTop: 16 }}>
+          <figcaption className="caption2 text-muted" style={{ marginTop: 16 }}>
             shadow-1 · 0 0 20px #00000040 · 미사용
           </figcaption>
         </figure>
         <figure>
           <div
-            className="bg-black"
+            className="bg-background"
             style={{
               width: 180,
               height: 120,
@@ -53,13 +53,13 @@ export const Elevation: Story = {
               border: "1px solid var(--gray-50)",
             }}
           />
-          <figcaption className="body6 text-gray-30" style={{ marginTop: 16 }}>
+          <figcaption className="caption2 text-muted" style={{ marginTop: 16 }}>
             glow-1 · 0 0 40px 10px #ffffff40 · 미사용
           </figcaption>
         </figure>
         <figure>
           <div
-            className="bg-white/30 text-black body6 flex items-center justify-center"
+            className="bg-secondary/30 text-primary caption2 flex items-center justify-center"
             style={{
               width: 180,
               height: 120,
@@ -69,7 +69,7 @@ export const Elevation: Story = {
           >
             blur 10px
           </div>
-          <figcaption className="body6 text-gray-30" style={{ marginTop: 16 }}>
+          <figcaption className="caption2 text-muted" style={{ marginTop: 16 }}>
             홈 프로젝트 호버 오버레이
           </figcaption>
         </figure>

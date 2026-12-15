@@ -40,11 +40,7 @@ const paragraphs = [
 
 function QuoteMark() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="h-6 w-6 text-gray-30"
-    >
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 text-muted">
       <path
         d="M 9 16.5 C 13.971 16.5 18 12.806 18 8.25 C 18 3.694 13.971 0 9 0 C 4.029 0 0 3.694 0 8.25 C 0 10.354 0.859 12.273 2.273 13.731 C 2.705 14.177 3.014 14.769 2.859 15.371 C 2.688 16.038 2.368 16.646 1.936 17.156 C 2.092 17.184 2.25 17.206 2.41 17.221 C 2.604 17.24 2.801 17.25 3 17.25 C 4.282 17.25 5.47 16.848 6.445 16.163 C 7.255 16.382 8.113 16.5 9 16.5 Z"
         fill="none"
@@ -74,7 +70,7 @@ export default function ProductPhilosophySection() {
   }, []);
 
   return (
-    <section className="bg-black px-[16px] py-24 text-white md:px-[30px] md:py-32 lg:px-[140px] lg:py-40">
+    <section className="bg-background px-[16px] py-24 text-foreground md:px-[30px] md:py-32 lg:px-[140px] lg:py-40">
       <div className="mx-auto flex w-full max-w-[50rem] flex-col items-center">
         <div
           ref={objectRef}
@@ -90,12 +86,12 @@ export default function ProductPhilosophySection() {
             <InfinityChrome active={objectActive} />
           </div>
         </div>
-        <h2 className="about-rise text-center text-[1.65rem] font-semibold leading-[1.4] tracking-[-0.03em] text-white md:text-[2.15rem] md:leading-[1.35] lg:text-[2.6rem]">
+        <h2 className="h4 !leading-[1.4] about-rise text-center text-foreground">
           사람과 서비스 사이의 문제를 발견하고,
           <br />더 나은 경험으로 연결하는 프로덕트 UI/UX 디자이너입니다.
         </h2>
         <p
-          className="about-rise mt-6 max-w-[38rem] text-center text-[0.95rem] font-medium leading-[1.7] text-gray-30 md:mt-8 md:text-lg lg:text-xl lg:leading-[1.65]"
+          className="body1 about-rise mt-5 max-w-[36rem] text-center font-medium text-muted md:mt-6"
           style={{ animationDelay: "120ms" }}
         >
           사용자의 필요를 이해하고 서비스가 선택받는 이유를 고민하며, 기술과
@@ -103,16 +99,16 @@ export default function ProductPhilosophySection() {
         </p>
 
         <div
-          className="about-rise mt-14 w-full rounded-[18px] border border-white/15 bg-black p-6 text-left md:mt-16 md:p-8 lg:mt-20"
+          className="about-rise mt-14 w-full rounded-[18px] border border-foreground/15 bg-background p-6 text-left md:mt-16 md:p-8 lg:mt-20"
           style={{ animationDelay: "240ms" }}
         >
           <QuoteMark />
-          <div className="mt-4 flex flex-col gap-6 text-[0.95rem] font-medium leading-[1.7] text-gray-30 md:gap-7 md:text-[1.125rem] md:leading-[1.6]">
+          <div className="body1 mt-4 flex flex-col gap-5 font-medium text-muted md:gap-6">
             {paragraphs.map((paragraph) => (
               <p key={paragraph[0].text.slice(0, 12)}>
                 {paragraph.map((part) =>
                   part.emphasis ? (
-                    <span key={part.text} className="text-white">
+                    <span key={part.text} className="text-foreground">
                       {part.text}
                     </span>
                   ) : (

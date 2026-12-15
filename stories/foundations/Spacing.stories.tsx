@@ -45,7 +45,7 @@ function Bar({ name, label }: { name: string; label: string }) {
           borderRadius: "var(--radius-full)",
         }}
       />
-      <span className="body6 text-gray-20">
+      <span className="caption2 text-soft">
         {name} · {label}
       </span>
     </div>
@@ -91,14 +91,14 @@ export const Scale: Story = {
           ]}
         />
         <div style={{ display: "grid", gap: 16 }}>
-          <p className="body6 text-gray-30">본문 거터. 뷰포트를 바꾸면 좌우 여백이 달라집니다.</p>
-          <div className="bg-white/10 px-[16px] md:px-[30px] lg:px-[140px]" style={{ paddingTop: 24, paddingBottom: 24 }}>
-            <div className="bg-white text-black body6" style={{ padding: 16 }}>
+          <p className="caption2 text-muted">본문 거터. 뷰포트를 바꾸면 좌우 여백이 달라집니다.</p>
+          <div className="bg-secondary/10 px-[16px] md:px-[30px] lg:px-[140px]" style={{ paddingTop: 24, paddingBottom: 24 }}>
+            <div className="bg-secondary text-primary caption2" style={{ padding: 16 }}>
               content px 16 / 30 / 140
             </div>
           </div>
-          <div className="bg-white/10 px-[16px] md:px-[30px] lg:px-[70px]" style={{ paddingTop: 24, paddingBottom: 24 }}>
-            <div className="bg-white text-black body6" style={{ padding: 16 }}>
+          <div className="bg-secondary/10 px-[16px] md:px-[30px] lg:px-[70px]" style={{ paddingTop: 24, paddingBottom: 24 }}>
+            <div className="bg-secondary text-primary caption2" style={{ padding: 16 }}>
               header px 16 / 30 / 70
             </div>
           </div>

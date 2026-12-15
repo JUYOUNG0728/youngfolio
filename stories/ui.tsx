@@ -16,7 +16,7 @@ export function GuideTitle({
   return (
     <header style={{ display: "grid", gap: 8 }}>
       {eyebrow ? (
-        <p className="text-xs font-medium tracking-[0.22em] text-gray-30">
+        <p className="label1 text-muted">
           {eyebrow}
         </p>
       ) : null}
@@ -27,7 +27,7 @@ export function GuideTitle({
 
 export function GuideText({ children }: { children: ReactNode }) {
   return (
-    <p className="body4 text-gray-20" style={{ maxWidth: 760 }}>
+    <p className="body1 text-soft" style={{ maxWidth: 760 }}>
       {children}
     </p>
   );
@@ -47,7 +47,7 @@ export function TokenValue({ name }: { name: string }) {
     );
   }, [name]);
 
-  return <code className="body6 text-gray-30">{value}</code>;
+  return <code className="caption2 text-muted">{value}</code>;
 }
 
 export function SpecTable({
@@ -71,7 +71,7 @@ export function SpecTable({
             {headers.map((header) => (
               <th
                 key={header}
-                className="body6 text-gray-30"
+                className="caption2 text-muted"
                 style={{
                   padding: "10px 12px",
                   borderBottom: "1px solid var(--gray-50)",
@@ -89,7 +89,7 @@ export function SpecTable({
               {row.map((cell, index) => (
                 <td
                   key={`${row[0]}-${index}`}
-                  className="body6"
+                  className="caption2"
                   style={{
                     padding: "10px 12px",
                     borderBottom: "1px solid var(--gray-50)",

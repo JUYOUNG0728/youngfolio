@@ -28,12 +28,12 @@ export default function ContactInfoSection() {
       <ul className="flex gap-[10vw] lg:gap-16 lg:flex-col">
         {snsList.map((sns) => (
           <li key={sns.name} className="flex flex-col gap-2 xl:gap-[10px]">
-            <h3 className="body3 text-gray-30">{sns.name}</h3>
+            <h3 className="label1 text-muted">{sns.name}</h3>
             <div
               className="flex items-center gap-3 cursor-pointer xl:gap-4"
               onClick={() => handleCopy(sns.value)}
             >
-              <p className="body3">{sns.value}</p>
+              <p className="body1">{sns.value}</p>
               <Image
                 src="/images/icon-copy.png"
                 alt="복사"
@@ -44,7 +44,7 @@ export default function ContactInfoSection() {
           </li>
         ))}
       </ul>
-      <div className="rounded-full bg-gray-50/10 w-full h-16 flex justify-center items-center md:w-56 xl:w-[270px] xl:h-20">
+      <div className="rounded-full bg-faint/10 w-full h-16 flex justify-center items-center md:w-56 xl:w-[270px] xl:h-20">
         <SnsItems />
       </div>
     </section>

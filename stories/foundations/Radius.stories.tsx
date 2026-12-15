@@ -26,7 +26,7 @@ const radii = [
   ["--radius-xl", "12px", "rounded-xl", "프로젝트 카드, 유저 목록, 스킬 타일"],
   ["--radius-2xl", "16px", "rounded-2xl", "관리자 로그인 카드"],
   ["--radius-3xl", "24px", "rounded-3xl", "채팅 패널, 말풍선, 피드, About 이미지"],
-  ["--radius-bubble", "30px", "rounded-[30px]", "xl 말풍선"],
+  ["--radius-bubble", "30px", "rounded-bubble", "xl 말풍선"],
   ["--radius-full", "9999px", "rounded-full", "버튼, 입력, 칩, 아이콘 버튼"],
 ] as const;
 
@@ -35,22 +35,22 @@ export const Scale: Story = {
     <Guide>
       <GuideTitle eyebrow="Foundation">Radius</GuideTitle>
       <GuideText>
-        Tailwind 기본 radius와 같습니다. 토큰은 그 값을 이름만 붙인 것이고,
-        컴포넌트 클래스는 바꾸지 않았습니다. pill이 이 사이트의 기본 모서리입니다.
+        pill이 기본 모서리입니다. xl 말풍선은 rounded-bubble로 --radius-bubble을
+        직접 읽습니다.
       </GuideText>
       <Cluster>
         {radii.map(([token, size, utility, usage]) => (
           <figure key={token} style={{ width: 180 }}>
             <div
-              className="bg-gray-10"
+              className="bg-surface"
               style={{
                 height: token === "--radius-full" ? 72 : 96,
                 borderRadius: `var(${token})`,
               }}
             />
             <figcaption style={{ display: "grid", gap: 4, marginTop: 10 }}>
-              <span className="body6">{utility}</span>
-              <span className="body6 text-gray-30">
+              <span className="caption2">{utility}</span>
+              <span className="caption2 text-muted">
                 {size} · {usage}
               </span>
             </figcaption>

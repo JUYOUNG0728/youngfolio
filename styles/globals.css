@@ -33,21 +33,11 @@
 
 @layer components {
   .menu {
-    color: var(--white);
-    font-size: 3.5rem;
-    font-weight: 500;
-
-    @media (max-width: 1920px) {
-      font-size: 2.75rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 2.5rem;
-    }
-
-    @media (max-width: 768px) {
-      font-size: 2.25rem;
-    }
+    color: var(--color-foreground);
+    font-size: var(--h4-size);
+    font-weight: var(--h4-weight);
+    letter-spacing: var(--h4-tracking);
+    line-height: var(--h4-leading);
 
     &::after {
       content: "";
@@ -99,7 +89,7 @@
   .menu-trigger:focus-visible,
   .site-nav-link:focus-visible,
   .site-nav-scrim:focus-visible {
-    outline: 2px solid var(--white);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
   }
 
@@ -160,10 +150,10 @@
     display: grid;
     height: 1em;
     overflow: hidden;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    line-height: 1;
+    font-size: var(--label-2-size);
+    font-weight: var(--label-2-weight);
+    letter-spacing: var(--label-2-tracking);
+    line-height: var(--label-2-leading);
     text-transform: uppercase;
   }
 
@@ -210,7 +200,7 @@
     overflow: hidden;
     border: 1px solid rgb(255 255 255 / 0.08);
     border-radius: 18px;
-    background: #1a1a1a;
+    background: var(--color-surface-dark);
     color: var(--gray-10);
     box-shadow: 0 28px 70px rgb(0 0 0 / 0.42);
     display: grid;
@@ -309,10 +299,10 @@
   }
 
   .nav-index {
-    color: var(--gray-40);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
+    color: var(--color-text-subtle);
+    font-size: var(--label-2-size);
+    font-weight: var(--label-2-weight);
+    letter-spacing: var(--label-2-tracking);
     transition: color 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -350,9 +340,9 @@
   }
 
   .nav-label {
-    font-size: 1.85rem;
-    font-weight: 500;
-    letter-spacing: -0.04em;
+    font-size: var(--h4-size);
+    font-weight: var(--h4-weight);
+    letter-spacing: var(--h4-tracking);
     line-height: 1;
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -392,10 +382,10 @@
     margin: 0;
     padding: 14px 24px 16px;
     border-top: 1px solid rgb(255 255 255 / 0.1);
-    color: var(--gray-40);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
+    color: var(--color-text-subtle);
+    font-size: var(--label-2-size);
+    font-weight: var(--label-2-weight);
+    letter-spacing: var(--label-2-tracking);
     text-transform: uppercase;
   }
 
@@ -428,10 +418,6 @@
       top: 96px;
       right: 70px;
     }
-
-    .nav-label {
-      font-size: 2rem;
-    }
   }
 
   @media (min-width: 1920px) {
@@ -447,9 +433,6 @@
       padding-right: 18px;
     }
 
-    .nav-label {
-      font-size: 1.6rem;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -468,242 +451,142 @@
   }
 
   .messageBubble {
-    font-size: 1rem;
-    line-height: 1.5rem;
-    color: var(--gray-30);
+    font-size: var(--caption-1-size);
+    line-height: var(--caption-1-leading);
+    letter-spacing: var(--caption-1-tracking);
+    color: var(--color-text-muted);
     text-align: center;
     margin-top: 2rem;
     margin-bottom: 2rem;
-
-    @media (max-width: 1920px) {
-      font-size: 0.875rem;
-      line-height: 1.25rem;
-    }
   }
 
-  .visualText {
-    font-size: 15rem;
-    text-align: center;
-    font-weight: 700;
-    line-height: 1.15;
-
-    @media (max-width: 1920px) {
-      font-size: 12rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 9rem;
-    }
-
-    @media (max-width: 768px) {
-      font-size: 6rem;
-    }
-  }
-
+  .visualText,
   .aboutSectionTitle {
-    font-size: 11.5vw;
-    text-wrap: nowrap;
-    line-height: 0.7;
+    font-size: var(--h1-size);
+    font-weight: var(--h1-weight);
+    line-height: var(--h1-leading);
+    letter-spacing: var(--h1-tracking);
+    text-align: center;
   }
 }
 
 @layer utilities {
-  /* Font Sizes */
   .h1 {
-    font-size: 10rem;
-    font-weight: 700;
-
-    @media (max-width: 1920px) {
-      font-size: 8rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 6rem;
-    }
-
-    @media (max-width: 768px) {
-      font-size: 4rem;
-    }
+    font-size: var(--h1-size);
+    font-weight: var(--h1-weight);
+    line-height: var(--h1-leading);
+    letter-spacing: var(--h1-tracking);
   }
 
   .h2 {
-    font-size: 5.5rem;
-    font-weight: 700;
-
-    @media (max-width: 1920px) {
-      font-size: 4.5rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 3.5rem;
-    }
-
-    @media (max-width: 768px) {
-      font-size: 2.5rem;
-    }
+    font-size: var(--h2-size);
+    font-weight: var(--h2-weight);
+    line-height: var(--h2-leading);
+    letter-spacing: var(--h2-tracking);
   }
 
   .h3 {
-    font-size: 3rem;
-    font-weight: 700;
-
-    @media (max-width: 1920px) {
-      font-size: 2.5rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 2rem;
-    }
-
-    @media (max-width: 768px) {
-      font-size: 1.75rem;
-    }
+    font-size: var(--h3-size);
+    font-weight: var(--h3-weight);
+    line-height: var(--h3-leading);
+    letter-spacing: var(--h3-tracking);
   }
 
   .h4 {
-    font-size: 2.25rem;
-    font-weight: 700;
-
-    @media (max-width: 1920px) {
-      font-size: 1.75rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 1.5rem;
-    }
-
-    @media (max-width: 768px) {
-      font-size: 1.25rem;
-    }
+    font-size: var(--h4-size);
+    font-weight: var(--h4-weight);
+    line-height: var(--h4-leading);
+    letter-spacing: var(--h4-tracking);
   }
 
   .h5 {
-    font-size: 1.875rem;
-    font-weight: 700;
-
-    @media (max-width: 1920px) {
-      font-size: 1.5rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 1.25rem;
-    }
-
-    @media (max-width: 768px) {
-      font-size: 1.125rem;
-    }
+    font-size: var(--h5-size);
+    font-weight: var(--h5-weight);
+    line-height: var(--h5-leading);
+    letter-spacing: var(--h5-tracking);
   }
 
   .h6 {
-    font-size: 1.75rem;
-    font-weight: 700;
-
-    @media (max-width: 1920px) {
-      font-size: 1.375rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 1.125rem;
-    }
-
-    @media (max-width: 768px) {
-      font-size: 1rem;
-    }
-  }
-
-  .h7 {
-    font-size: 1.5rem;
-    font-weight: 700;
-
-    @media (max-width: 1920px) {
-      font-size: 1.25rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 1rem;
-    }
-
-    @media (max-width: 768px) {
-      font-size: 0.875rem;
-    }
+    font-size: var(--h6-size);
+    font-weight: var(--h6-weight);
+    line-height: var(--h6-leading);
+    letter-spacing: var(--h6-tracking);
   }
 
   .body1 {
-    font-size: 5rem;
-    line-height: 1.3;
-
-    @media (max-width: 1920px) {
-      font-size: 4.5rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 3.5rem;
-    }
-
-    @media (max-width: 768px) {
-      font-size: 2.5rem;
-    }
+    font-size: var(--body-1-size);
+    font-weight: var(--body-1-weight);
+    line-height: var(--body-1-leading);
+    letter-spacing: var(--body-1-tracking);
   }
 
   .body2 {
-    font-size: 1.5rem;
-    line-height: 1.7;
-
-    @media (max-width: 1920px) {
-      font-size: 1.25rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 1rem;
-    }
+    font-size: var(--body-2-size);
+    font-weight: var(--body-2-weight);
+    line-height: var(--body-2-leading);
+    letter-spacing: var(--body-2-tracking);
   }
 
   .body3 {
-    font-size: 1.375rem;
-    line-height: 1.7;
-
-    @media (max-width: 1920px) {
-      font-size: 1.125rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 1rem;
-    }
+    font-size: var(--body-3-size);
+    font-weight: var(--body-3-weight);
+    line-height: var(--body-3-leading);
+    letter-spacing: var(--body-3-tracking);
   }
 
-  .body4 {
-    font-size: 1.25rem;
-    line-height: 1.8;
-
-    @media (max-width: 1920px) {
-      font-size: 1rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 0.875rem;
-    }
+  .caption1 {
+    font-size: var(--caption-1-size);
+    font-weight: var(--caption-1-weight);
+    line-height: var(--caption-1-leading);
+    letter-spacing: var(--caption-1-tracking);
   }
 
-  .body5 {
-    font-size: 1.125rem;
-    line-height: 1.6;
-
-    @media (max-width: 1920px) {
-      font-size: 0.875rem;
-    }
-
-    @media (max-width: 1280px) {
-      font-size: 0.75rem;
-    }
+  .caption2 {
+    font-size: var(--caption-2-size);
+    font-weight: var(--caption-2-weight);
+    line-height: var(--caption-2-leading);
+    letter-spacing: var(--caption-2-tracking);
   }
 
-  .body6 {
-    font-size: 0.875rem;
-    line-height: 1.5;
+  .label1 {
+    font-size: var(--label-1-size);
+    font-weight: var(--label-1-weight);
+    line-height: var(--label-1-leading);
+    letter-spacing: var(--label-1-tracking);
+    text-transform: uppercase;
+  }
 
-    @media (max-width: 1920px) {
-      font-size: 0.75rem;
-    }
+  .label2 {
+    font-size: var(--label-2-size);
+    font-weight: var(--label-2-weight);
+    line-height: var(--label-2-leading);
+    letter-spacing: var(--label-2-tracking);
+    text-transform: uppercase;
+  }
+
+  .button-xl,
+  .button-lg,
+  .button-md,
+  .button-sm {
+    letter-spacing: var(--button-tracking);
+    line-height: 1;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .button-xl {
+    font-size: var(--button-xl-size);
+  }
+
+  .button-lg {
+    font-size: var(--button-lg-size);
+  }
+
+  .button-md {
+    font-size: var(--button-md-size);
+  }
+
+  .button-sm {
+    font-size: var(--button-sm-size);
   }
 
   /* Text Colors */

@@ -33,10 +33,10 @@ export default function MessageBubble({
     },
   };
   const bubbleStyle =
-    "break-words py-3 px-5 rounded-3xl max-w-[200px] block text-base md:max-w-[400px] lg:max-w-[600px] xl:text-lg xl:px-6 xl:max-w-[840px] xl:rounded-[30px]";
+    "body2 break-words py-3 px-5 rounded-3xl max-w-[200px] block md:max-w-[400px] lg:max-w-[600px] xl:px-6 xl:max-w-[840px] xl:rounded-bubble";
   const imageStyle =
     "min-w-[100px] min-h-[100px] max-w-[200px] max-h-[200px] rounded-lg object-contain md:max-w-[400px] lg:max-w-[600px]";
-  const timestampStyle = "text-gray-30 body6";
+  const timestampStyle = "text-muted caption2";
 
   const isSendMessage = isAdminPage ? !isAdmin : isAdmin;
 
@@ -47,8 +47,8 @@ export default function MessageBubble({
       >
         {isSendMessage && showProfile && (
           <div className="flex items-center gap-2 my-4">
-            <div className="w-3 h-3 rounded-full bg-gray-10 xl:w-[14px] xl:h-[14px]" />
-            <span className="text-gray-10 body4 font-semibold">
+            <div className="w-3 h-3 rounded-full bg-surface xl:w-[14px] xl:h-[14px]" />
+            <span className="text-surface body3 font-semibold">
               {isAdmin ? "YOUNG" : "USER"}
             </span>
           </div>
@@ -90,8 +90,8 @@ export default function MessageBubble({
               <span
                 className={`${bubbleStyle} ${
                   isSendMessage
-                    ? "bg-cool-gray text-white"
-                    : "bg-gray-10 text-black"
+                    ? "bg-chat text-foreground"
+                    : "bg-surface text-primary"
                 }`}
               >
                 {text}

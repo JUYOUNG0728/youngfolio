@@ -21,8 +21,8 @@ export default function Pagination({
       pageRangeDisplayed={5}
       onChange={handlePageChange}
       innerClass="flex gap-2"
-      itemClass="px-4 py-2 text-white border border-gray-40 rounded-full cursor-pointer"
-      activeClass="bg-white text-black"
+      itemClass="body3 px-3.5 py-1.5 text-foreground border border-subtle rounded-full cursor-pointer"
+      activeClass="bg-secondary text-primary"
       nextPageText="›"
       prevPageText="‹"
       hideFirstLastPages
