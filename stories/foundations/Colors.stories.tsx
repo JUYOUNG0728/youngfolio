@@ -81,7 +81,10 @@ const groups = [
 ] as const;
 
 function Swatch({ name, role }: { name: string; role: string }) {
-  const needsEdge = /white|black|primary|secondary|background|foreground|surface|warning|soft|hero|focus/.test(name);
+  const needsEdge =
+    /white|black|primary|secondary|text|border|background|foreground|surface|warning|soft|hero|focus/.test(
+      name,
+    );
 
   return (
     <figure style={{ width: 180 }}>
@@ -129,8 +132,8 @@ export const Palette: Story = {
       <GuideTitle eyebrow="Foundation">Colors</GuideTitle>
       <GuideText>
         컴포넌트는 bg-background, text-foreground, text-muted, border-subtle처럼
-        Tailwind에 연결된 시맨틱 색을 씁니다. 팔레트 hex를 컴포넌트에 다시
-        적지 않습니다. Hover는 primary와 secondary가 반전되고, focus ring은
+        Tailwind에 연결된 시맨틱 색을 씁니다. 팔레트 hex를 컴포넌트에 다시 적지
+        않습니다. Hover는 primary와 secondary가 반전되고, focus ring은
         --color-focus, disabled 투명도는 --opacity-disabled입니다.
       </GuideText>
       {groups.map((group) => (
@@ -154,7 +157,10 @@ export const Palette: Story = {
         <Cluster>
           <OverlaySwatch name="--overlay-white-10" role="패널, 관리자 카드" />
           <OverlaySwatch name="--overlay-white-15" role="About 행 구분선" />
-          <OverlaySwatch name="--overlay-white-20" role="채팅 테두리, 스킬 타일" />
+          <OverlaySwatch
+            name="--overlay-white-20"
+            role="채팅 테두리, 스킬 타일"
+          />
           <OverlaySwatch name="--overlay-white-30" role="프로젝트 진행 트랙" />
           <OverlaySwatch name="--overlay-black-20" role="포스터 호버" />
           <OverlaySwatch name="--overlay-black-80" role="메뉴 배경" />
