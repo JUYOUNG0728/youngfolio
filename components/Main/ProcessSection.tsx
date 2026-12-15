@@ -68,17 +68,17 @@ export default function ProcessSection({ sectionStyle }: ProcessSectionProps) {
 
   return (
     <section
-      className={`w-full relative bg-black/20 backdrop-blur-lg text-white ${verticalPaddingStyle} ${horizontalPaddingStyle}`}
+      className={`w-full relative bg-background/20 backdrop-blur-lg text-foreground ${verticalPaddingStyle} ${horizontalPaddingStyle}`}
     >
       <div className="w-full flex flex-col gap-[8vw] items-center justify-center md:gap-[6vw] lg:flex-row lg:gap-[12vw]">
         <TextCircle />
         <div className="flex flex-col gap-10 text-center text-wrap px-[16px] md:px-[30px] md:gap-14 lg:text-left lg:px-0 lg:gap-16">
-          <h1 className="body1 font-medium">
+          <h1 className="h2">
             Experiences beyond technology,
             <br />
             resonating with the heart.
           </h1>
-          <p className="body3">
+          <p className="body1">
             체계적인 UX 프로세스를 기반으로 사용자 조사부터 디자인, 검증까지의
             전 과정을 통해,
             <br />
@@ -88,7 +88,7 @@ export default function ProcessSection({ sectionStyle }: ProcessSectionProps) {
       </div>
       <p
         ref={processRef}
-        className={`body1 text-center mt-[12vh] md:mt-[16vh] ${horizontalPaddingStyle}`}
+        className={`h2 text-center mt-[12vh] md:mt-[16vh] ${horizontalPaddingStyle}`}
       >
         <span
           style={{

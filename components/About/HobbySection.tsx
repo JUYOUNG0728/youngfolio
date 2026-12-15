@@ -52,31 +52,27 @@ const hobbyList = [
 
 export default function HobbySection() {
   return (
-    <section className="bg-gray-10 px-[16px] py-20 text-black md:px-[30px] md:py-28 lg:px-[140px] lg:py-36">
+    <section className="bg-surface px-[16px] py-20 text-primary md:px-[30px] md:py-28 lg:px-[140px] lg:py-36">
       <header className="max-w-[18rem] md:max-w-none">
-        <p className="text-xs font-medium tracking-[0.22em] text-gray-50 md:text-sm">
-          IN DAILY LIFE
-        </p>
-        <h2 className="mt-5 text-[2.25rem] font-semibold leading-[0.95] tracking-[-0.04em] md:mt-6 md:text-[3rem] lg:text-[3.75rem]">
-          <span className="text-black/20">DAILY </span>
+        <p className="label1 text-faint">IN DAILY LIFE</p>
+        <h2 className="h3 mt-4 md:mt-5">
+          <span className="text-primary/20">DAILY </span>
           <span>HOBBY</span>
         </h2>
       </header>
 
-      <div className="mt-12 border-t border-black/10 md:mt-16 lg:mt-20">
+      <div className="mt-12 border-t border-primary/10 md:mt-16 lg:mt-20">
         {hobbyList.map((hobby, index) => (
           <article
             key={hobby.name}
-            className="grid items-start gap-10 border-b border-black/10 py-12 md:gap-12 md:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20"
+            className="grid items-start gap-10 border-b border-primary/10 py-12 md:gap-12 md:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20"
           >
             <div className="flex flex-col gap-6 md:gap-8 lg:col-span-4">
               <div className="flex flex-col gap-3 md:gap-4">
-                <span className="text-lg font-medium tracking-[-0.03em] text-black md:text-xl">
+                <span className="body2 font-medium text-primary">
                   #{index + 1}
                 </span>
-                <h3 className="text-[2.25rem] font-semibold leading-none tracking-[-0.04em] md:text-[3rem] lg:text-[3.5rem]">
-                  {hobby.name}
-                </h3>
+                <h3 className="h4">{hobby.name}</h3>
               </div>
               <div className="flex flex-col gap-2">
                 {hobby.tags.map((tag) => (

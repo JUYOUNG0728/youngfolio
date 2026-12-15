@@ -32,7 +32,7 @@ function Readout() {
   return (
     <div style={{ display: "grid", gap: 8 }}>
       <p className="h4">{width || "…"}px</p>
-      <p className="body4 text-gray-20">
+      <p className="body3 text-soft">
         Tailwind {tailwind} · {typeStep}
       </p>
     </div>

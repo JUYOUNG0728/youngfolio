@@ -92,7 +92,7 @@ export const growthPosters: GrowthPoster[] = [
     id: "growth-11",
     title: "끝없던 과제",
     year: "2022년",
-    description: "열심히 밤을 새서 세탁 앱을 만들고 있어요.",
+    description: "열심히 밤을 새서 UI/UX 과제를 하고 있어요.",
     imageSrc: "/images/journey/img-journey-11.png",
     imageAlt: "끝없던 과제",
   },

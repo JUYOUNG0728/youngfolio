@@ -46,7 +46,7 @@ function IconCard({
       <div className="flex items-center justify-center" style={{ height: 48 }}>
         {children}
       </div>
-      <figcaption className="body6 text-center text-gray-30">
+      <figcaption className="caption2 text-center text-muted">
         {name}
         <br />
         {size}
@@ -106,7 +106,7 @@ export const Set: Story = {
           </IconCard>
         ))}
         <IconCard name="skill tile" size="56">
-          <div className="flex h-14 w-14 items-center justify-center bg-white/20 rounded-xl">
+          <div className="flex h-14 w-14 items-center justify-center bg-secondary/20 rounded-xl">
             <Image
               src="/images/skills/figma.png"
               alt="Figma"
@@ -118,7 +118,7 @@ export const Set: Story = {
         </IconCard>
       </Cluster>
       <GuideTitle>SNS row</GuideTitle>
-      <div className="bg-gray-50/10 flex justify-center items-center" style={{ width: 270, height: 80, borderRadius: 9999 }}>
+      <div className="bg-faint/10 flex justify-center items-center" style={{ width: 270, height: 80, borderRadius: 9999 }}>
         <SnsItems />
       </div>
     </Guide>

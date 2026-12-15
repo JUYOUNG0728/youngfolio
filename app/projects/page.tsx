@@ -40,7 +40,7 @@ export default function ProjectsPage() {
   };
 
   return (
-    <div className="w-full text-white pb-24 md:pb-36 lg:pb-44 xl:pb-56">
+    <div className="w-full text-foreground pb-24 md:pb-36 lg:pb-44 xl:pb-56">
       <ProjectsHeader searchTerm={searchTerm} handleSearch={handleSearch} />
       <div className="w-full px-[16px] gap-y-10 gap-x-10 grid grid-cols-1 mb-16 md:gap-y-16 md:mb-24 md:grid-cols-2 md:px-[30px] lg:grid-cols-3 lg:gap-y-20 lg:px-[140px] lg:mb-36">
         {filteredCurrentProjects.length > 0 ? (
@@ -50,7 +50,7 @@ export default function ProjectsPage() {
             </div>
           ))
         ) : (
-          <p className="text-center col-span-3 body4 mt-20">
+          <p className="body3 text-center col-span-3 mt-20">
             검색 결과가 없습니다.
           </p>
         )}

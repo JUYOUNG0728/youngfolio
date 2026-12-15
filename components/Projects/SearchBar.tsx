@@ -17,7 +17,7 @@ export default function SearchBar({
   return (
     <div className="relative">
       <input
-        className="min-w-[300px] w-full py-3 bg-gray-10 rounded-full mb-4 pl-6 text-black body4 placeholder-gray-50 pr-20 md:w-[24vw] lg:pl-8 focus:outline-none xl:py-4 xl:pl-10 xl:pr-[100px]"
+        className="body3 min-w-[300px] w-full py-3 bg-surface rounded-full mb-4 pl-6 text-primary placeholder:text-faint pr-20 md:w-[24vw] lg:pl-8 focus:outline-none xl:py-4 xl:pl-10 xl:pr-[100px]"
         placeholder="프로젝트를 검색해보세요."
         value={searchTerm}
         onChange={handleSearch}

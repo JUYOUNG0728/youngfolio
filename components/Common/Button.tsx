@@ -16,33 +16,35 @@ export default function Button({
   className = "",
 }: ButtonProps) {
   const buttonColor = {
-    primary: "bg-black text-white hover:bg-white hover:text-black",
-    secondary: "bg-white text-black hover:bg-black hover:text-white",
+    primary:
+      "bg-background text-foreground hover:bg-secondary hover:text-primary",
+    secondary:
+      "bg-secondary text-primary hover:bg-background hover:text-foreground",
     "primary-outline":
-      "bg-transparent text-black border border-black hover:bg-black hover:text-white",
+      "bg-transparent text-primary border border-primary hover:bg-background hover:text-foreground",
     "secondary-outline":
-      "bg-transparent text-white border border-white hover:bg-white hover:text-black",
+      "bg-transparent text-foreground border border-foreground hover:bg-secondary hover:text-primary",
   };
   const buttonSize = {
-    xl: `h3 !font-medium ${
+    xl: `button-xl ${
       circleButton
         ? "w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 xl:w-44 xl:h-44"
-        : "px-10 py-4 lg:px-16 lg:py-6"
+        : "px-10 py-4 lg:px-16 lg:py-7"
     }`,
-    lg: `h4 !font-medium ${
+    lg: `button-lg ${
       circleButton
         ? "w-20 h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 xl:w-36 xl:h-36"
-        : "px-8 py-3 lg:px-12 lg:py-5"
+        : "px-8 py-3 lg:px-12 lg:py-6"
     }`,
-    md: `body2 ${
+    md: `button-md ${
       circleButton
         ? "w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28"
-        : "px-6 py-2 lg:px-8 lg:py-3"
+        : "px-6 py-2 lg:px-8 lg:py-5"
     }`,
-    sm: `body4 ${
+    sm: `button-sm ${
       circleButton
         ? "w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24"
-        : "px-4 py-2 lg:px-6"
+        : "px-4 py-4 lg:px-6"
     }`,
   };
   return (

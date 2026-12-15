@@ -81,7 +81,7 @@ export default function AdminChatDashboard() {
   }, [activeUid]);
 
   return (
-    <div className="w-full h-screen flex bg-black text-white border-b border-gray-40">
+    <div className="w-full h-screen flex bg-background text-foreground border-b border-subtle">
       <UserListPanel
         uids={uids}
         activeUid={activeUid}
@@ -95,7 +95,7 @@ export default function AdminChatDashboard() {
             isAdminPage={true}
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-20">
+          <div className="w-full h-full flex items-center justify-center text-soft">
             채팅방을 선택하세요.
           </div>
         )}

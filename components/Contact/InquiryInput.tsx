@@ -85,7 +85,7 @@ export default function InquiryInput({ handleSend }: InquiryInputProps) {
             className="min-w-[100px] min-h-[100px] max-w-[600px] max-h-[200px] rounded-lg object-contain"
           />
           <button
-            className="absolute top-2 right-2 bg-black w-7 h-7 rounded-full flex justify-center items-center"
+            className="absolute top-2 right-2 bg-background w-7 h-7 rounded-full flex justify-center items-center"
             onClick={handleRemoveImage}
           >
             <Close width={14} height={14} fill="#ffffff" />
@@ -94,7 +94,7 @@ export default function InquiryInput({ handleSend }: InquiryInputProps) {
       )}
       <div className="flex items-center justify-center gap-4 relative">
         <input
-          className="w-full bg-gray-10 rounded-full placeholder-gray-50 body4 pl-6 pr-40 py-3 text-black lg:pl-8 xl:pl-10 xl:pr-[200px] focus:outline-none xl:py-4"
+          className="body3 w-full bg-surface rounded-full placeholder:text-faint pl-6 pr-40 py-3 text-primary lg:pl-8 xl:pl-10 xl:pr-[200px] focus:outline-none xl:py-4"
           placeholder="메시지를 입력해주세요."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -118,7 +118,7 @@ export default function InquiryInput({ handleSend }: InquiryInputProps) {
             />
           </label>
           <button
-            className={`w-16 h-full bg-black rounded-full flex items-center justify-center gap-2 xl:w-[80px] ${
+            className={`w-16 h-full bg-background rounded-full flex items-center justify-center gap-2 xl:w-[80px] ${
               !message.trim() && !imageFile && "opacity-15 cursor-not-allowed"
             }`}
             onClick={handleSendMessage}

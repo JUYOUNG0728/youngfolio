@@ -255,12 +255,10 @@ export default function GrowthJourneySection() {
 
   const heading = (
     <div className="about-rise w-full text-center">
-      <p className="text-xs font-medium tracking-[0.22em] text-gray-30 md:text-sm">
-        STILL BECOMING
-      </p>
-      <h2 className="mt-4 flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[clamp(1.65rem,7.2vw,2.25rem)] font-semibold leading-[0.95] tracking-[-0.04em] md:mt-6 md:flex-nowrap md:gap-x-4 md:text-[3rem] lg:text-[3.75rem]">
-        <span className="text-gray-40">MY GROWTH</span>
-        <span className="text-white">JOURNEY</span>
+      <p className="label1 text-muted">STILL BECOMING</p>
+      <h2 className="h3 mt-3 flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 md:mt-4 md:flex-nowrap md:gap-x-3">
+        <span className="text-subtle">MY GROWTH</span>
+        <span className="text-foreground">JOURNEY</span>
       </h2>
     </div>
   );

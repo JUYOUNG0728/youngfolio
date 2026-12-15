@@ -44,7 +44,7 @@ export const Stack: Story = {
         {layers.slice(0, 6).map(([token, value], index) => (
           <div
             key={token}
-            className="body6"
+            className="caption2"
             style={{
               position: "absolute",
               left: index * 28,

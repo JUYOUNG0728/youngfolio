@@ -19,19 +19,19 @@ export default function AdminPage() {
   if (authenticated) return <AdminChatDashboard />;
 
   return (
-    <div className="w-full h-screen flex items-center justify-center bg-black text-white">
-      <div className="flex flex-col gap-5 bg-white/10 p-10 rounded-2xl">
-        <h1 className="h6">관리자 로그인</h1>
+    <div className="w-full h-screen flex items-center justify-center bg-background text-foreground">
+      <div className="flex flex-col gap-5 bg-secondary/10 p-10 rounded-2xl">
+        <h1 className="h5">관리자 로그인</h1>
         <input
           type="password"
           value={inputPw}
           onChange={(e) => setInputPw(e.target.value)}
-          className="p-4 rounded bg-black text-white border border-gray-40"
+          className="p-4 rounded bg-background text-foreground border border-subtle"
           placeholder="비밀번호 입력"
         />
         <Button
           onClick={handleLogin}
-          className="bg-white text-black rounded-xl px-4 py-2 hover:!bg-white hover:text-black"
+          className="bg-secondary text-primary rounded-xl px-4 py-2 hover:!bg-secondary hover:text-primary"
           variant="secondary"
           size="md"
         >

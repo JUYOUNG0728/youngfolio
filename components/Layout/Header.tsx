@@ -1,23 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 
 import Menu from "@/components/Layout/Menu";
 import useScreenWidth from "@/utils/useScreenWidth";
 import Logo from "@/components/Common/Logo";
-import Hamburger from "@/components/Common/Hamburger";
-import Close from "@/components/Common/Close";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
 
   const router = useRouter();
   const pathname = usePathname();
 
   const screenWidth = useScreenWidth();
 
-  const iconSize = screenWidth <= 768 ? 20 : screenWidth <= 1920 ? 24 : 30;
   const logoSize = {
     width: screenWidth <= 768 ? 140 : screenWidth <= 1920 ? 150 : 180,
     height: screenWidth <= 768 ? 22 : screenWidth <= 1920 ? 24 : 28,
@@ -32,9 +31,91 @@ export default function Header() {
     }
   };
 
+  const closeMenu = () => setIsMenuOpen(false);
+
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+    setIsMenuOpen((open) => !open);
   };
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.documentElement.classList.add("nav-lock");
+
+    const blockScroll = (event: Event) => {
+      const panel = document.getElementById(menuId);
+      if (panel && event.target instanceof Node && panel.contains(event.target)) {
+        return;
+      }
+      event.preventDefault();
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setIsMenuOpen(false);
+        return;
+      }
+
+      const panel = document.getElementById(menuId);
+      if (!panel) return;
+
+      const items = Array.from(
+        panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      );
+      if (!items.length) return;
+
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        const links = items.filter((item) => item.tagName === "A");
+        const index = links.indexOf(document.activeElement as HTMLElement);
+        if (index === -1) return;
+        event.preventDefault();
+        const next =
+          event.key === "ArrowDown"
+            ? links[(index + 1) % links.length]
+            : links[(index - 1 + links.length) % links.length];
+        next.focus();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || active === triggerRef.current)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("wheel", blockScroll, { passive: false });
+    window.addEventListener("touchmove", blockScroll, { passive: false });
+    document.addEventListener("keydown", onKeyDown);
+
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .getElementById(menuId)
+        ?.querySelector<HTMLElement>("a[href]")
+        ?.focus({ preventScroll: true });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.documentElement.style.overflow = previousOverflow;
+      document.documentElement.classList.remove("nav-lock");
+      window.removeEventListener("wheel", blockScroll);
+      window.removeEventListener("touchmove", blockScroll);
+      document.removeEventListener("keydown", onKeyDown);
+      triggerRef.current?.focus({ preventScroll: true });
+    };
+  }, [isMenuOpen, menuId]);
 
   return (
     <div>
@@ -47,23 +128,31 @@ export default function Header() {
             width={logoSize.width}
             height={logoSize.height}
           />
-          <button
-            className="bg-white rounded-full p-4 flex justify-center items-center fixed right-[16px] md:right-[30px] md:p-5 lg:right-[70px] xl:p-6"
-            onClick={toggleMenu}
-          >
-            {!isMenuOpen ? (
-              <Hamburger width={iconSize} height={iconSize} fill="#000000" />
-            ) : (
-              <Close width={iconSize} height={iconSize} fill="#000000" />
-            )}
-          </button>
         </div>
       </div>
-      {isMenuOpen && (
-        <div className="fixed inset-0 z-40">
-          <Menu setIsMenuOpen={setIsMenuOpen} />
-        </div>
-      )}
+
+      <div className="menu-anchor">
+        <button
+          ref={triggerRef}
+          type="button"
+          className="menu-trigger"
+          aria-expanded={isMenuOpen}
+          aria-controls={menuId}
+          aria-label={isMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
+          onClick={toggleMenu}
+        >
+          <span className="menu-eq" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="menu-trigger-label" aria-hidden="true">
+            <span>Menu</span>
+            <span>Close</span>
+          </span>
+        </button>
+        <Menu id={menuId} open={isMenuOpen} setIsMenuOpen={closeMenu} />
+      </div>
     </div>
   );
 }

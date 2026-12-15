@@ -13,14 +13,14 @@ type AboutMeSectionProps = {
 export default function AboutMeSection({ sectionStyle }: AboutMeSectionProps) {
   const { horizontalPaddingStyle, verticalPaddingStyle } = sectionStyle;
 
-  const unHoveredTextStyle = "text-gray-20 group-hover:text-black";
+  const unHoveredTextStyle = "text-soft group-hover:text-primary";
   const transitionStyle = { transition: "0.5s" };
 
   return (
     <section
-      className={`w-full bg-gray-10 text-black ${verticalPaddingStyle} ${horizontalPaddingStyle}`}
+      className={`w-full bg-surface text-primary ${verticalPaddingStyle} ${horizontalPaddingStyle}`}
     >
-      <h1 className="w-fit group h1 !font-normal text-center flex flex-col mx-auto">
+      <h1 className="w-fit group h1 text-center flex flex-col mx-auto">
         <span>
           W
           <span className={unHoveredTextStyle} style={transitionStyle}>
@@ -45,7 +45,7 @@ export default function AboutMeSection({ sectionStyle }: AboutMeSectionProps) {
             </span>
             T
           </span>
-          <div className="inline-block w-20 h-[46px] md:w-32 md:h-[68px] lg:w-[170px] lg:h-[94px] relative xl:w-[232px] xl:h-[116px]">
+          <div className="relative inline-block h-[0.72em] w-[1.35em]">
             <Image
               src="/images/img-about-me-1.jpg"
               alt="ABOUT ME 이미지"
@@ -56,7 +56,7 @@ export default function AboutMeSection({ sectionStyle }: AboutMeSectionProps) {
           ?
         </span>
       </h1>
-      <p className="body3 text-center mt-10 md:mt-12 xl:mt-14">
+      <p className="body1 text-center mt-10 md:mt-12 xl:mt-14">
         저에 대해 더 자세히 알려드릴게요!
       </p>
       <Button

@@ -29,7 +29,7 @@ const meta = {
         component: `
 Modal, Toast, Alert, Spinner 컴포넌트는 없습니다. 오류는 \`window.alert\`입니다.
 
-메시지 피드백은 MessageBubble입니다. 방문자가 보면 관리자 글은 왼쪽 cool-gray, 내 글은 오른쪽 gray-10입니다. 프로필은 12px(xl 14px) 점과 이름입니다. 말풍선 radius는 24px, xl에서 30px. 타임스탬프는 body6 gray-30.
+메시지 피드백은 MessageBubble입니다. 방문자가 보면 관리자 글은 왼쪽 cool-gray, 내 글은 오른쪽 gray-10입니다. 프로필은 12px(xl 14px) 점과 이름입니다. 말풍선 radius는 24px, xl에서 30px. 타임스탬프는 caption2 gray-30.
 
 날짜 구분은 \`.messageBubble\` 클래스입니다. 로딩에 가까운 모션은 \`.bouncing\`과 홈 인트로의 점 세 개뿐이고, 공통 Spinner는 아닙니다. 메뉴가 열릴 때의 어두운 면은 \`.bg-fade-in\`입니다.
         `,
@@ -98,8 +98,8 @@ export const Loading: Story = {
         연결되어 있습니다.
       </GuideText>
       <div className="flex gap-3 items-center">
-        <div className="bouncing w-3 h-3 rounded-full bg-white" />
-        <span className="body6 text-gray-30">.bouncing</span>
+        <div className="bouncing w-3 h-3 rounded-full bg-secondary" />
+        <span className="caption2 text-muted">.bouncing</span>
       </div>
     </div>
   ),

@@ -61,10 +61,9 @@ const aiTools = [
 ];
 
 const rowStyle =
-  "grid grid-cols-1 gap-5 border-t border-white/15 py-8 md:grid-cols-[9.5rem_1fr] md:items-start md:gap-12 md:py-10 lg:grid-cols-[12rem_1fr] lg:gap-16 lg:py-12";
+  "grid grid-cols-1 gap-5 border-t border-foreground/15 py-8 md:grid-cols-[9.5rem_1fr] md:items-start md:gap-12 md:py-10 lg:grid-cols-[12rem_1fr] lg:gap-16 lg:py-12";
 
-const labelStyle =
-  "text-xs font-medium tracking-[0.2em] text-gray-30 md:pt-1 md:text-sm";
+const labelStyle = "label1 text-muted md:pt-1";
 
 function ProfileRow({
   label,
@@ -89,7 +88,7 @@ function SkillList({ items }: { items: { name: string; src: string }[] }) {
           key={item.name}
           className="flex w-[4.5rem] flex-col items-center gap-2.5 md:w-20"
         >
-          <div className="flex h-14 w-14 items-center justify-center bg-white/20 rounded-xl md:h-16 md:w-16">
+          <div className="flex h-14 w-14 items-center justify-center bg-secondary/20 rounded-xl md:h-16 md:w-16">
             <Image
               src={item.src}
               alt={item.name}
@@ -98,7 +97,7 @@ function SkillList({ items }: { items: { name: string; src: string }[] }) {
               className="h-8 w-8 object-contain md:h-9 md:w-9"
             />
           </div>
-          <span className="body6 text-center leading-snug text-gray-30">
+          <span className="caption2 text-center leading-snug text-muted">
             {item.name}
           </span>
         </li>
@@ -112,13 +111,11 @@ export default function IntroduceSection() {
     <section className="overflow-hidden px-[16px] pb-20 md:px-[30px] md:pb-28 lg:px-[140px] lg:pb-36">
       <div className="flex flex-col items-stretch gap-10">
         <div className="about-rise w-full">
-          <p className="text-xs font-medium tracking-[0.22em] text-gray-30 md:text-sm">
-            WHO IS YOUNG?
-          </p>
-          <h2 className="mt-8 flex flex-col gap-2 text-[2rem] font-semibold leading-[1.35] tracking-[-0.03em] text-gray-40 md:mt-12 md:gap-3 md:text-[2.5rem] lg:text-[3.25rem] xl:text-[3.75rem]">
+          <p className="label1 text-muted">WHO IS YOUNG?</p>
+          <h2 className="h3 mt-6 flex flex-col gap-1.5 text-subtle md:mt-8 md:gap-2">
             <span>안녕하세요.</span>
             <span>
-              <span className="text-white">디자이너 최주영</span>
+              <span className="text-foreground">디자이너 최주영</span>
               <span>입니다.</span>
             </span>
           </h2>
@@ -141,19 +138,19 @@ export default function IntroduceSection() {
       <div className="mt-16 overflow-hidden md:mt-24 lg:mt-28">
         <p
           aria-hidden="true"
-          className="w-max text-[14vw] font-bold leading-[0.8] tracking-[-0.06em] text-white/10 lg:text-[9vw]"
+          className="h1 w-max text-foreground/10 !font-semibold"
         >
           {"I'M YOUNG"}
         </p>
       </div>
 
-      <div className="mt-8 border-b border-white/15 md:mt-12">
-        <div className="flex justify-between items-center border-t border-white/15">
+      <div className="mt-8 border-b border-foreground/15 md:mt-12">
+        <div className="flex justify-between items-center border-t border-foreground/15">
           <ProfileRow label="EXPERIENCE">
-            <ul className="body4 flex flex-col gap-2 text-gray-20">
+            <ul className="body2 flex flex-col gap-2 text-soft">
               {experience.map((item) => (
                 <li key={item.company}>
-                  <span className="text-gray-10">{item.company}</span>{" "}
+                  <span className="text-surface">{item.company}</span>{" "}
                   <span>{item.role}</span>
                 </li>
               ))}
@@ -162,7 +159,7 @@ export default function IntroduceSection() {
           <Button
             variant="secondary"
             size="sm"
-            className="hover:!text-black hover:!bg-white"
+            className="hover:!text-primary hover:!bg-secondary"
             onClick={() =>
               window.open(
                 "https://drive.google.com/file/d/1qREL_RDp_a5r51PTjLpa_N-MQa4mdnzV/view?usp=drive_link",
@@ -174,17 +171,17 @@ export default function IntroduceSection() {
           </Button>
         </div>
         <ProfileRow label="EDUCATION">
-          <ul className="body4 flex flex-col gap-3 text-gray-20">
+          <ul className="body2 flex flex-col gap-3 text-soft">
             {education.map((item) => (
               <li key={item.school}>
-                <span className="text-gray-10">{item.school}</span>{" "}
+                <span className="text-surface">{item.school}</span>{" "}
                 <span>{item.major}</span>
               </li>
             ))}
           </ul>
         </ProfileRow>
         <ProfileRow label="CERTIFICATE">
-          <ul className="body4 flex flex-col gap-2 text-gray-20">
+          <ul className="body2 flex flex-col gap-2 text-soft">
             {certificate.map((item) => (
               <li key={item}>{item}</li>
             ))}
