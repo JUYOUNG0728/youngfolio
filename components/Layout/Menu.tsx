@@ -1,76 +1,123 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import useScreenWidth from "@/utils/useScreenWidth";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
-export default function Menu({
-  setIsMenuOpen,
-}: {
-  setIsMenuOpen: (open: boolean) => void;
-}) {
-  const screenWidth = useScreenWidth();
+const menuItems = [
+  { id: "01", label: "Home", href: "/", mark: "home" },
+  { id: "02", label: "About me", href: "/about-me", mark: "about" },
+  { id: "03", label: "Projects", href: "/projects", mark: "projects" },
+  { id: "04", label: "Contact", href: "/contact", mark: "contact" },
+] as const;
 
-  const router = useRouter();
-
-  const menuItems = [
-    { id: "01", label: "Home", href: "/" },
-    {
-      id: "02",
-      label: "About me",
-      href: "/about-me",
-    },
-    {
-      id: "03",
-      label: "Projects",
-      href: "/projects",
-    },
-    {
-      id: "04",
-      label: "Contact",
-      href: "/contact",
-    },
-  ];
-
-  const handleNavigate = (href: string) => {
-    setIsMenuOpen(false);
-    router.push(href);
+function MenuMark({ name }: { name: (typeof menuItems)[number]["mark"] }) {
+  const props = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    "aria-hidden": true as const,
+    className: `nav-mark nav-mark-${name}`,
   };
 
+  if (name === "home") {
+    return (
+      <svg {...props}>
+        <path d="M4 9.2 12 4l8 5.2V20H4V9.2Z" />
+        <path d="M10 20v-6h4v6" />
+      </svg>
+    );
+  }
+
+  if (name === "about") {
+    return (
+      <svg {...props}>
+        <circle cx="12" cy="12" r="7.25" />
+        <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+
+  if (name === "projects") {
+    return (
+      <svg {...props}>
+        <rect x="4" y="4" width="6.2" height="6.2" />
+        <rect x="13.8" y="4" width="6.2" height="6.2" />
+        <rect x="4" y="13.8" width="6.2" height="6.2" />
+        <rect x="13.8" y="13.8" width="6.2" height="6.2" />
+      </svg>
+    );
+  }
+
   return (
-    <div className="bg-fade-in fixed inset-0 z-40">
-      <div className="flex items-center justify-center h-full w-full">
-        <div
-          className={`${
-            screenWidth >= 1680
-              ? "w-full gap-[9vw]"
-              : "w-[calc(100%-1200px)] gap-[11vh] lg:gap-[7vw]"
-          } flex justify-center flex-wrap`}
-        >
-          {menuItems.map((item, index) => (
-            <div key={item.id}>
-              <div
-                className="flex items-center cursor-pointer gap-4 lg:gap-5 xl:gap-7"
-                onClick={() => handleNavigate(item.href)}
-              >
-                <p
-                  className="body2 text-gray-20 fade-up"
-                  style={{ animationDelay: `${0.6 + index * 0.15}s` }}
+    <svg {...props}>
+      <path d="M6 18 18 6" />
+      <path d="M9 6h9v9" />
+    </svg>
+  );
+}
+
+export default function Menu({
+  id = "site-menu",
+  open = true,
+  setIsMenuOpen,
+}: {
+  id?: string;
+  open?: boolean;
+  setIsMenuOpen: (open: boolean) => void;
+}) {
+  const pathname = usePathname();
+
+  return (
+    <div className={`site-nav${open ? " is-open" : ""}`} aria-hidden={!open}>
+      <button
+        type="button"
+        className="site-nav-scrim"
+        aria-label="메뉴 닫기"
+        tabIndex={-1}
+        onClick={() => setIsMenuOpen(false)}
+      />
+      <nav
+        id={id}
+        className="site-nav-panel"
+        aria-label="주요 메뉴"
+        aria-hidden={!open}
+      >
+        <div className="site-nav-panel-inner">
+          <ul className="site-nav-list">
+            {menuItems.map((item, index) => {
+              const current = pathname === item.href;
+              return (
+                <li
+                  key={item.href}
+                  className="site-nav-item"
+                  style={{ ["--d" as string]: index }}
                 >
-                  {item.id}
-                </p>
-                <h1
-                  className="menu text-nowrap relative fade-up"
-                  style={{
-                    animationDelay: `${0.6 + index * 0.15}s`,
-                  }}
-                >
-                  {item.label}
-                </h1>
-              </div>
-            </div>
-          ))}
+                  <Link
+                    href={item.href}
+                    className="site-nav-link"
+                    aria-current={current ? "page" : undefined}
+                    tabIndex={open ? 0 : -1}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <span className="nav-index">{item.id}</span>
+                    <MenuMark name={item.mark} />
+                    <span className="nav-label">{item.label}</span>
+                    <span className="nav-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M6 18 18 6" />
+                        <path d="M9 6h9v9" />
+                      </svg>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="site-nav-foot">
+            <span>Youngfolio</span>
+            <span>01 — 04</span>
+          </p>
         </div>
-      </div>
+      </nav>
     </div>
   );
 }

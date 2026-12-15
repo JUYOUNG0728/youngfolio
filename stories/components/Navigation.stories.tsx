@@ -25,8 +25,8 @@ const meta = {
         component: `
 Tabs와 Breadcrumb 컴포넌트는 없습니다.
 
-- Header: 로고와 흰 pill 메뉴 버튼. 버튼은 fixed, 바는 absolute.
-- Menu: 전체 화면 스크림(black 80%, 0.8s). 항목 hover 시 밑줄. 번호는 body2 gray-20. 1680px 미만에서는 너비가 calc(100% - 1200px)라 좁은 화면에서 항목이 잘립니다.
+- Header: 로고는 왼쪽, 메뉴 트리거는 오른쪽 고정 pill. 아이콘은 Menu/Close로 모핑된다.
+- Menu: 트리거 아래 카드. 바깥 클릭과 ESC로 닫힌다. 항목 hover 시 나머지는 옅어지고 라벨과 마크가 함께 움직인다.
 - SubHeader: 홈 아이콘과 \`HOME > PAGE\`, 그 아래 h2. 위 240px은 고정 헤더를 비우는 값입니다.
 - Pagination: pill, gray-40 선, 활성 항목만 흰 면 / 검정 글자. 첫·마지막 페이지 버튼은 숨깁니다.
 - UserListPanel: 관리자 대화 목록. 선택 항목은 흰 면, 나머지는 white/5.
