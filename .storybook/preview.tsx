@@ -91,7 +91,7 @@ const preview: Preview = {
   },
   decorators: [
     (Story) => (
-      <div className="text-white">
+      <div className="text-foreground">
         <Story />
       </div>
     ),

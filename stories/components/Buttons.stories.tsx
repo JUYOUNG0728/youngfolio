@@ -60,8 +60,9 @@ export const Variants: Story = {
   render: () => (
     <div style={{ display: "grid", gap: 16 }}>
       <GuideText>
-        왼쪽은 gray-10(About Me), 오른쪽은 black(기본 페이지)입니다. outline은
-        같은 색 면 위에 두면 선이 사라집니다.
+        위는 gray-10(About Me), 아래는 black(기본 페이지)입니다. Primary
+        outline은 밝은 면, secondary outline은 어두운 면에서만 선과 글자가
+        보입니다.
       </GuideText>
       <div
         className="bg-surface text-primary flex flex-wrap gap-4"
@@ -76,9 +77,6 @@ export const Variants: Story = {
         <Button variant="primary-outline" size="md">
           Primary outline
         </Button>
-        <Button variant="secondary-outline" size="md">
-          Secondary outline
-        </Button>
       </div>
       <div
         className="bg-background text-foreground flex flex-wrap gap-4"
@@ -89,9 +87,6 @@ export const Variants: Story = {
         </Button>
         <Button variant="secondary" size="md">
           Secondary
-        </Button>
-        <Button variant="primary-outline" size="md">
-          Primary outline
         </Button>
         <Button variant="secondary-outline" size="md">
           Secondary outline
