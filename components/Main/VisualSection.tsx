@@ -20,7 +20,7 @@ export default function VisualSection(_props: VisualSectionProps) {
   return (
     <section
       ref={heroRef}
-      className="relative h-screen w-full overflow-hidden bg-background text-foreground"
+      className="relative h-[100dvh] w-full overflow-hidden bg-background text-foreground"
     >
       <div className="pointer-events-none absolute inset-0 z-[1]">
         <h2
