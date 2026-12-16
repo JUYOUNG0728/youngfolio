@@ -48,6 +48,7 @@ export default function VisualSection(_props: VisualSectionProps) {
               viewBox="0 0 100 100"
               fill="none"
               aria-hidden="true"
+              className="w-10 h-10 md:w-16 md:h-16 lg:w-[100px] lg:h-[100px]"
             >
               <path
                 d="M54.9998 80.86L85.3548 50.505L92.4248 57.575L49.9998 100L46.4648 96.465L7.57481 57.575L14.6448 50.505L44.9998 80.86L44.9998 6.5036e-06L54.9998 7.37783e-06L54.9998 80.86Z"
