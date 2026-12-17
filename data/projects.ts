@@ -65,14 +65,6 @@ export const projects = [
   },
   {
     id: 9,
-    title: "청산환경",
-    description: "Environmental Services Company",
-    imageSrc: "/images/project/thumbnail/img-project-thumbnail-chengsan.png",
-    posterSrc: "/",
-    link: "https://chengsan.kr/",
-  },
-  {
-    id: 10,
     title: "큐브워시",
     description: "Self-Service Laundry Franchise",
     imageSrc: "/images/project/thumbnail/img-project-thumbnail-cubewash.png",
