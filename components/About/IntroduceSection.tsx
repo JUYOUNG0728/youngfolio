@@ -159,7 +159,7 @@ export default function IntroduceSection() {
           <Button
             variant="secondary"
             size="sm"
-            className="hover:!text-primary hover:!bg-secondary"
+            className="!leading-[1.2] hover:!text-primary hover:!bg-secondary"
             onClick={() =>
               window.open(
                 "https://drive.google.com/file/d/1qREL_RDp_a5r51PTjLpa_N-MQa4mdnzV/view?usp=drive_link",
