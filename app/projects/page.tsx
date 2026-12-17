@@ -14,7 +14,7 @@ export default function ProjectsPage() {
   const [activePage, setActivePage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const itemsPerPage = screenWidth <= 768 ? 2 : screenWidth <= 1280 ? 4 : 6;
+  const itemsPerPage = screenWidth <= 768 ? 2 : screenWidth <= 1280 ? 4 : 8;
 
   const filteredProjects = useMemo(() => {
     return projects.filter(
@@ -42,7 +42,7 @@ export default function ProjectsPage() {
   return (
     <div className="w-full text-foreground pb-24 md:pb-36 lg:pb-44 xl:pb-56">
       <ProjectsHeader searchTerm={searchTerm} handleSearch={handleSearch} />
-      <div className="w-full px-[16px] gap-4 grid grid-cols-1 mb-16 md:mb-24 md:grid-cols-2 md:px-[30px] lg:grid-cols-3 lg:px-[140px] lg:mb-36">
+      <div className="w-full px-[16px] gap-4 grid grid-cols-1 mb-16 md:mb-24 md:grid-cols-2 md:px-[30px] lg:grid-cols-4 lg:px-[140px] lg:mb-36">
         {filteredCurrentProjects.length > 0 ? (
           filteredCurrentProjects.map((project) => (
             <div key={project.id}>
