@@ -49,14 +49,6 @@ export const projects = [
   },
   {
     id: 7,
-    title: "한국환경안전연구원",
-    description: "Environmental Consulting Company",
-    imageSrc: "/images/project/thumbnail/img-project-thumbnail-kesi.png",
-    posterSrc: "/",
-    link: "https://koensain.kr/",
-  },
-  {
-    id: 8,
     title: "법무법인 이루",
     description: "Law Firm Providing Legal Services",
     imageSrc: "/images/project/thumbnail/img-project-thumbnail-iru.png",
@@ -64,7 +56,7 @@ export const projects = [
     link: "https://iru2005.imweb.me/",
   },
   {
-    id: 9,
+    id: 8,
     title: "큐브워시",
     description: "Self-Service Laundry Franchise",
     imageSrc: "/images/project/thumbnail/img-project-thumbnail-cubewash.png",
