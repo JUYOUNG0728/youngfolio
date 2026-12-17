@@ -27,7 +27,7 @@ export default function SearchBar({
         alt="검색 아이콘"
         width={iconSize}
         height={iconSize}
-        className="absolute right-6 top-3.5 lg:top-4 lg:right-8 xl:right-10 xl:top-[21px]"
+        className="absolute right-6 top-3.5 lg:right-8 xl:right-10 xl:top-[1/2]"
       />
     </div>
   );
