@@ -41,10 +41,10 @@ export default function Button({
         ? "w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28"
         : "px-6 py-2 lg:px-8 lg:py-5"
     }`,
-    sm: `button-sm ${
+    sm: `button-sm !leading-[1.4] ${
       circleButton
         ? "w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24"
-        : "px-4 py-4 lg:px-6"
+        : "px-4 py-3 lg:px-6"
     }`,
   };
   return (
