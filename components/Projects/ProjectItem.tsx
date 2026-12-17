@@ -20,7 +20,7 @@ export default function ProjectItem({ project }: ProjectItemProps) {
           src={project.imageSrc}
           alt={`${project.title} 썸네일`}
           fill
-          className="object-cover border border-white/20 rounded-xl"
+          className="object-cover border border-white/15 rounded-xl"
         />
       </div>
       <div className="absolute bottom-6 left-6 flex flex-col gap-2 lg:bottom-8 lg:left:8">
