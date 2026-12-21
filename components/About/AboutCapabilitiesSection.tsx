@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 import Arrow from "@/components/Common/Arrow";
-import { aboutReference } from "@/data/aboutReference";
+import { aboutCapabilities } from "@/data/aboutCapabilities";
 
 function StudioLink() {
-  const { cta } = aboutReference;
+  const { cta } = aboutCapabilities;
 
   return (
     <Link
@@ -23,15 +23,18 @@ function StudioLink() {
   );
 }
 
-export default function AboutReferenceSection() {
-  const { label, englishCopy, image, paragraphs } = aboutReference;
+export default function AboutCapabilitiesSection() {
+  const { label, englishCopy, image, paragraphs } = aboutCapabilities;
 
   return (
     <section
-      aria-labelledby="about-reference-heading"
+      aria-labelledby="about-Capabilities-heading"
       className="bg-background px-[16px] pb-20 text-foreground md:px-[30px] md:pb-28 lg:px-[140px] lg:pb-36"
     >
-      <h2 id="about-reference-heading" className="about-rise h3 max-w-[20em]">
+      <h2
+        id="about-Capabilities-heading"
+        className="about-rise h3 max-w-[20em]"
+      >
         {englishCopy}
       </h2>
 

@@ -1,5 +1,5 @@
-export const aboutReference = {
-  label: "( ABOUT )",
+export const aboutCapabilities = {
+  label: "( CAPABILITY )",
   englishCopy:
     "I explore beyond the ordinary, experiment, and bring thoughtful ideas to life.",
   image: {
