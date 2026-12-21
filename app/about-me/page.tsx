@@ -3,6 +3,7 @@ import SubHeader from "@/components/Common/SubHeader";
 import IntroduceSection from "@/components/About/IntroduceSection";
 import MarqueeTextSection from "@/components/About/MarqueeTextSection";
 import ProductPhilosophySection from "@/components/About/ProductPhilosophySection";
+import AboutCapabilitiesSection from "@/components/About/AboutCapabilitiesSection";
 import HobbySection from "@/components/About/HobbySection";
 import GrowthJourneySection from "@/components/About/GrowthJourneySection";
 
@@ -15,6 +16,7 @@ export default function AboutPage() {
       <IntroduceSection />
       <MarqueeTextSection />
       <ProductPhilosophySection />
+      <AboutCapabilitiesSection />
       <HobbySection />
       <GrowthJourneySection />
     </div>
